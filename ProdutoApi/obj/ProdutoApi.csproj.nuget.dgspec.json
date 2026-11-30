@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\gabri\\Documents\\dev\\estudos\\alfa\\engenhariaDeSoftwareN2\\ProdutoApi\\ProdutoApi.csproj": {}
+    "C:\\dev\\estudos\\alfa\\projetoAPI\\ProdutoApi\\ProdutoApi.csproj": {}
   },
   "projects": {
-    "C:\\Users\\gabri\\Documents\\dev\\estudos\\alfa\\engenhariaDeSoftwareN2\\ProdutoApi\\ProdutoApi.csproj": {
+    "C:\\dev\\estudos\\alfa\\projetoAPI\\ProdutoApi\\ProdutoApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\gabri\\Documents\\dev\\estudos\\alfa\\engenhariaDeSoftwareN2\\ProdutoApi\\ProdutoApi.csproj",
+        "projectUniqueName": "C:\\dev\\estudos\\alfa\\projetoAPI\\ProdutoApi\\ProdutoApi.csproj",
         "projectName": "ProdutoApi",
-        "projectPath": "C:\\Users\\gabri\\Documents\\dev\\estudos\\alfa\\engenhariaDeSoftwareN2\\ProdutoApi\\ProdutoApi.csproj",
-        "packagesPath": "C:\\Users\\gabri\\AppData\\Local\\Temp\\cursor-sandbox-cache\\f67f5dc59735e6806027eb404d011d89\\nuget",
-        "outputPath": "C:\\Users\\gabri\\Documents\\dev\\estudos\\alfa\\engenhariaDeSoftwareN2\\ProdutoApi\\obj\\",
+        "projectPath": "C:\\dev\\estudos\\alfa\\projetoAPI\\ProdutoApi\\ProdutoApi.csproj",
+        "packagesPath": "C:\\Users\\Gabriel\\.nuget\\packages\\",
+        "outputPath": "C:\\dev\\estudos\\alfa\\projetoAPI\\ProdutoApi\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\gabri\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\Gabriel\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
