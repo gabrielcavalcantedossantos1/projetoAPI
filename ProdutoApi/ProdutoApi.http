@@ -1,0 +1,42 @@
+@baseUrl = http://localhost:5085
+
+### Cadastrar produto
+POST {{baseUrl}}/api/produtos
+Content-Type: application/json
+
+{
+  "codigo": 1,
+  "nome": "Teclado",
+  "valor": 150.00
+}
+
+### Consultar produto
+GET {{baseUrl}}/api/produtos/1
+
+### Listar produtos
+GET {{baseUrl}}/api/produtos
+
+### Atualizar produto
+PUT {{baseUrl}}/api/produtos/1
+Content-Type: application/json
+
+{
+  "nome": "Teclado mecanico",
+  "valor": 220.00
+}
+
+### Excluir produto
+DELETE {{baseUrl}}/api/produtos/1
+
+### Produto inexistente
+GET {{baseUrl}}/api/produtos/999
+
+### Codigo duplicado
+POST {{baseUrl}}/api/produtos
+Content-Type: application/json
+
+{
+  "codigo": 1,
+  "nome": "Mouse",
+  "valor": 80.00
+}

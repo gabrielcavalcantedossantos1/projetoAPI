@@ -1,14 +1,16 @@
-using ProdutoApi.Models;
+using ProdutoApi.Dtos;
 
 namespace ProdutoApi.Services;
 
 public interface IProdutoService
 {
-    bool Cadastrar(Produto produto);
+    ProdutoResponse Cadastrar(CreateProdutoRequest request, CancellationToken cancellationToken = default);
 
-    IReadOnlyCollection<Produto> Listar();
+    IReadOnlyCollection<ProdutoResponse> Listar(CancellationToken cancellationToken = default);
 
-    bool Atualizar(int codigo, Produto produto);
+    ProdutoResponse? BuscarPorCodigo(int codigo, CancellationToken cancellationToken = default);
 
-    bool Excluir(int codigo);
+    ProdutoResponse? Atualizar(int codigo, UpdateProdutoRequest request, CancellationToken cancellationToken = default);
+
+    bool Excluir(int codigo, CancellationToken cancellationToken = default);
 }

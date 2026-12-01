@@ -1,6 +1,5 @@
-using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
-using ProdutoApi.Models;
+using ProdutoApi.Dtos;
 using ProdutoApi.Services;
 
 namespace ProdutoApi.Controllers;
@@ -17,55 +16,60 @@ public class ProdutosController : ControllerBase
     }
 
     [HttpPost]
-    public ActionResult<Produto> Cadastrar([FromBody] Produto produto)
+    public ActionResult<ProdutoResponse> Cadastrar(
+        [FromBody] CreateProdutoRequest request,
+        CancellationToken cancellationToken)
     {
-        try
-        {
-            if (!_produtoService.Cadastrar(produto))
-            {
-                return Conflict();
-            }
+        var produto = _produtoService.Cadastrar(request, cancellationToken);
 
-            return CreatedAtAction(nameof(Listar), produto);
-        }
-        catch (ValidationException exception)
-        {
-            return BadRequest(new { erro = exception.Message });
-        }
+        return CreatedAtAction(
+            nameof(BuscarPorCodigo),
+            new { codigo = produto.Codigo },
+            produto);
     }
 
     [HttpGet]
-    public ActionResult<IReadOnlyCollection<Produto>> Listar()
+    [ProducesResponseType<ProdutoResponse[]>(StatusCodes.Status200OK)]
+    public ActionResult<IReadOnlyCollection<ProdutoResponse>> Listar(CancellationToken cancellationToken)
     {
-        return Ok(_produtoService.Listar());
+        return Ok(_produtoService.Listar(cancellationToken));
+    }
+
+    [HttpGet("{codigo:int}")]
+    [ProducesResponseType<ProdutoResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public ActionResult<ProdutoResponse> BuscarPorCodigo(
+        int codigo,
+        CancellationToken cancellationToken)
+    {
+        var produto = _produtoService.BuscarPorCodigo(codigo, cancellationToken);
+        return produto is null
+            ? NotFound()
+            : Ok(produto);
     }
 
     [HttpPut("{codigo:int}")]
-    public ActionResult<Produto> Atualizar(int codigo, [FromBody] Produto produto)
+    [ProducesResponseType<ProdutoResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public ActionResult<ProdutoResponse> Atualizar(
+        int codigo,
+        [FromBody] UpdateProdutoRequest request,
+        CancellationToken cancellationToken)
     {
-        try
-        {
-            if (!_produtoService.Atualizar(codigo, produto))
-            {
-                return NotFound();
-            }
-
-            return Ok(new Produto
-            {
-                Codigo = codigo,
-                Nome = produto.Nome,
-                Valor = produto.Valor
-            });
-        }
-        catch (ValidationException exception)
-        {
-            return BadRequest(new { erro = exception.Message });
-        }
+        var produto = _produtoService.Atualizar(codigo, request, cancellationToken);
+        return produto is null
+            ? NotFound()
+            : Ok(produto);
     }
 
     [HttpDelete("{codigo:int}")]
-    public IActionResult Excluir(int codigo)
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public IActionResult Excluir(int codigo, CancellationToken cancellationToken)
     {
-        return _produtoService.Excluir(codigo) ? NoContent() : NotFound();
+        return _produtoService.Excluir(codigo, cancellationToken)
+            ? NoContent()
+            : NotFound();
     }
 }

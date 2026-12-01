@@ -1,20 +1,26 @@
+using ProdutoApi.Middleware;
 using ProdutoApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
 builder.Services.AddSingleton<IProdutoService, ProdutoService>();
+builder.Services.AddExceptionHandler<ApiExceptionHandler>();
+builder.Services.AddProblemDetails();
+builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-
 app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
+app.UseExceptionHandler();
+app.UseStatusCodePages();
 app.MapControllers();
 
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
+
 app.Run();
+
+public partial class Program;
